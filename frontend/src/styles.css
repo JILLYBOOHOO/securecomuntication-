@@ -1,0 +1,468 @@
+:root {
+  --bg-void: #060707;
+  --card-bg: #111210;
+  --gold-light: #f3d782;
+  --gold-mid: #d4af37;
+  --gold-dark: #9c7a1c;
+  --gold-text: #e6c670;
+  --neon-green: #39ff14;
+  --neon-soft: #4ade80;
+  --input-bg: #1e201e;
+  --text-muted: #9ca39e;
+  --danger-red: #f87171;
+  --danger-bg: rgba(220, 38, 38, 0.14);
+  --danger-border: rgba(248, 113, 113, 0.42);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-void);
+  /* Carbon-fiber mesh + subtle ambient green edge vignette */
+  background-image:
+    radial-gradient(circle at 50% 50%, rgba(16, 22, 18, 0.35) 0%, rgba(4, 5, 4, 0.94) 85%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+    radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 8px 8px, 8px 8px;
+  background-position: 0 0, 0 0, 4px 4px;
+  color: #f3f4f6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Ambient side matrix glow matching mockup */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  box-shadow: inset 0 0 120px rgba(57, 255, 20, 0.07);
+  z-index: 0;
+}
+
+.portal-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 5.5rem 1rem 2.5rem;
+}
+
+/* Top-left Brand Header */
+.brand-header {
+  position: fixed;
+  top: 2rem;
+  left: 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  z-index: 10;
+  text-decoration: none;
+}
+
+.shield-logo {
+  width: 46px;
+  height: 52px;
+  filter: drop-shadow(0 4px 12px rgba(212, 175, 55, 0.25));
+  flex-shrink: 0;
+}
+
+.brand-title {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.04em;
+}
+
+.brand-title .gold {
+  background: linear-gradient(180deg, var(--gold-light) 0%, var(--gold-mid) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.brand-title .white {
+  color: #f5f5f4;
+}
+
+/* Main Centered Card */
+.portal-card {
+  width: 100%;
+  max-width: 440px;
+  background: linear-gradient(180deg, #131412 0%, #0d0e0d 100%);
+  border: 1.5px solid var(--neon-soft);
+  border-radius: 10px;
+  padding: 2.5rem 2.25rem 2.35rem;
+  box-shadow:
+    0 0 28px rgba(57, 255, 20, 0.28),
+    0 0 70px rgba(57, 255, 20, 0.12),
+    0 24px 48px rgba(0, 0, 0, 0.85);
+  position: relative;
+  z-index: 1;
+}
+
+.portal-card--wide {
+  max-width: 520px;
+}
+
+.card-heading {
+  text-align: center;
+  font-size: 1.55rem;
+  font-weight: 600;
+  color: var(--gold-text);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.55rem;
+}
+
+.card-subtitle {
+  text-align: center;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+  max-width: 340px;
+  margin: 0 auto 1.55rem;
+}
+
+/* Gold/Olive Security Status Banner */
+.status-banner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  background: rgba(156, 122, 28, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.32);
+  border-radius: 7px;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-banner--success {
+  background: rgba(57, 255, 20, 0.08);
+  border-color: rgba(74, 222, 128, 0.42);
+}
+
+.padlock-icon {
+  width: 24px;
+  height: 28px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(74, 222, 128, 0.45));
+}
+
+.status-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  font-size: 0.8rem;
+  color: #e7dec3;
+}
+
+.status-text span:last-child {
+  color: #d6cbb0;
+}
+
+/* Form Fields */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: #dcd5be;
+  margin-bottom: 0.45rem;
+}
+
+.form-input,
+.form-select,
+.form-textarea {
+  width: 100%;
+  background-color: var(--input-bg);
+  border: 1px solid #353835;
+  border-radius: 6px;
+  padding: 0 0.9rem;
+  font-family: inherit;
+  font-size: 0.92rem;
+  color: #f3f4f6;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.form-input,
+.form-select {
+  height: 44px;
+}
+
+.form-textarea {
+  padding: 0.75rem 0.9rem;
+  min-height: 112px;
+  resize: vertical;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.form-select {
+  cursor: pointer;
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold-text) 50%),
+    linear-gradient(135deg, var(--gold-text) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 19px, calc(100% - 13px) 19px;
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+  padding-right: 2.25rem;
+}
+
+.form-select option {
+  background-color: #141614;
+  color: #f3f4f6;
+}
+
+.form-input::placeholder,
+.form-textarea::placeholder {
+  color: #6b726d;
+}
+
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  background-color: #141c15;
+  border-color: var(--neon-soft);
+  box-shadow: 0 0 12px rgba(57, 255, 20, 0.35), inset 0 0 4px rgba(57, 255, 20, 0.15);
+  caret-color: var(--neon-green);
+}
+
+/* Active neon-green password input styling matching mockup */
+.form-input.password-active {
+  background-color: #131b14;
+  border: 1.5px solid var(--neon-soft);
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.35);
+  caret-color: var(--neon-green);
+}
+
+.input-with-action {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-action .form-input {
+  padding-right: 4.5rem;
+}
+
+.input-action-btn {
+  position: absolute;
+  right: 0.65rem;
+  background: transparent;
+  border: 1px solid rgba(212, 175, 55, 0.3);
+  border-radius: 4px;
+  color: var(--gold-text);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.input-action-btn:hover {
+  background: rgba(212, 175, 55, 0.14);
+  border-color: var(--gold-mid);
+}
+
+/* Brushed Gold CTA Button */
+.unlock-btn {
+  width: 100%;
+  height: 46px;
+  margin-top: 0.65rem;
+  border: 1px solid #f5df96;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #ecd078 0%, #c89d28 52%, #a67f18 100%);
+  color: #11110e;
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  box-shadow:
+    0 4px 16px rgba(212, 175, 55, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition: transform 0.15s ease, filter 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-decoration: none;
+}
+
+.unlock-btn:hover:not(:disabled) {
+  filter: brightness(1.06);
+  box-shadow:
+    0 6px 22px rgba(212, 175, 55, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.unlock-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.unlock-btn:disabled {
+  opacity: 0.58;
+  cursor: not-allowed;
+}
+
+.btn-outline-green {
+  height: 40px;
+  padding: 0 1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(74, 222, 128, 0.55);
+  background: rgba(57, 255, 20, 0.08);
+  color: var(--neon-soft);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.btn-outline-green:hover {
+  background: rgba(57, 255, 20, 0.16);
+  box-shadow: 0 0 14px rgba(57, 255, 20, 0.22);
+}
+
+.btn-outline-gold {
+  height: 40px;
+  padding: 0 1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(212, 175, 55, 0.45);
+  background: rgba(156, 122, 28, 0.14);
+  color: var(--gold-text);
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none;
+}
+
+.btn-outline-gold:hover {
+  background: rgba(212, 175, 55, 0.22);
+}
+
+.btn-danger-burn {
+  width: 100%;
+  height: 42px;
+  border-radius: 6px;
+  border: 1px solid var(--danger-border);
+  background: var(--danger-bg);
+  color: #fca5a5;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn-danger-burn:hover:not(:disabled) {
+  background: rgba(220, 38, 38, 0.25);
+  border-color: var(--danger-red);
+  color: #fecaca;
+}
+
+.btn-danger-burn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Alerts */
+.alert-error {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger-border);
+  color: #fecaca;
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+}
+
+.alert-warning {
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.4);
+  color: #f3d782;
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  margin-bottom: 1.25rem;
+}
+
+.mono-text {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(17, 17, 14, 0.25);
+  border-top-color: #11110e;
+  animation: spin 0.7s linear infinite;
+}
+
+.spinner--green {
+  width: 28px;
+  height: 28px;
+  border: 2.5px solid rgba(74, 222, 128, 0.2);
+  border-top-color: var(--neon-soft);
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 640px) {
+  .portal-shell {
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 1.75rem;
+  }
+
+  .brand-header {
+    position: static;
+    margin-bottom: 1.75rem;
+  }
+
+  .portal-card {
+    padding: 2rem 1.4rem;
+  }
+}

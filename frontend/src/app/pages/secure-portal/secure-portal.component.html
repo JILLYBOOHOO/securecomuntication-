@@ -1,0 +1,299 @@
+<main class="portal-card" [class.portal-card--wide]="viewState === 'unlocked'">
+  <!-- Loading State -->
+  @if (viewState === 'loading') {
+    <div class="state-center">
+      <div class="spinner spinner--green"></div>
+      <h1 class="card-heading">Verifying Secure Link</h1>
+      <p class="card-subtitle">Checking encrypted message status...</p>
+    </div>
+  }
+
+  <!-- Missing Message ID State -->
+  @if (viewState === 'missing-id') {
+    <h1 class="card-heading">Secure Communication Portal</h1>
+    <p class="card-subtitle">
+      Open the encrypted message link from your email to decrypt your API key or sensitive payload.
+    </p>
+    <div class="status-banner">
+      <svg class="padlock-icon" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 13V9C8 5.68629 10.6863 3 14 3C17.3137 3 20 5.68629 20 9V13" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" />
+        <rect x="4" y="13" width="20" height="16" rx="3.5" fill="#4ADE80" />
+        <circle cx="14" cy="20" r="2" fill="#0B0C0B" />
+        <path d="M13 21.5L12.5 25H15.5L15 21.5H13Z" fill="#0B0C0B" />
+      </svg>
+      <div class="status-text">
+        <span>End-to-End AES-256-GCM Encryption</span>
+        <span>Valid Invite Link Required</span>
+      </div>
+    </div>
+    <a routerLink="/admin/send-secret" class="unlock-btn">
+      Go to Admin Sender Console
+    </a>
+  }
+
+  <!-- Expired / Not Found State -->
+  @if (viewState === 'not-found') {
+    <h1 class="card-heading">Message Unavailable</h1>
+    <p class="card-subtitle">
+      This encrypted message does not exist, has expired, or has already been permanently burned.
+    </p>
+    @if (errorMessage) {
+      <div class="alert-error">{{ errorMessage }}</div>
+    }
+    <div class="status-banner">
+      <svg class="padlock-icon" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 13V9C8 5.68629 10.6863 3 14 3C17.3137 3 20 5.68629 20 9V13" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" />
+        <rect x="4" y="13" width="20" height="16" rx="3.5" fill="#4ADE80" />
+        <circle cx="14" cy="20" r="2" fill="#0B0C0B" />
+        <path d="M13 21.5L12.5 25H15.5L15 21.5H13Z" fill="#0B0C0B" />
+      </svg>
+      <div class="status-text">
+        <span>Zero-Retention Security Policy</span>
+        <span>Request a new link from the sender if needed</span>
+      </div>
+    </div>
+  }
+
+  <!-- Before Activation (isActivated === false) -->
+  @if (viewState === 'activate') {
+    <h1 class="card-heading">Unlock Your Secure Message</h1>
+    <p class="card-subtitle">
+      You have been sent an encrypted message via Secure Communication.
+    </p>
+
+    <div class="status-banner">
+      <svg class="padlock-icon" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 13V9C8 5.68629 10.6863 3 14 3C17.3137 3 20 5.68629 20 9V13" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" />
+        <rect x="4" y="13" width="20" height="16" rx="3.5" fill="#4ADE80" />
+        <circle cx="14" cy="20" r="2" fill="#0B0C0B" />
+        <path d="M13 21.5L12.5 25H15.5L15 21.5H13Z" fill="#0B0C0B" />
+      </svg>
+      <div class="status-text">
+        <span>Secure Encrypted Message</span>
+        <span>Authentication Required</span>
+      </div>
+    </div>
+
+    @if (!inviteToken) {
+      <div class="alert-warning">
+        This link is missing its one-time activation token. Open the full URL from your invitation email.
+      </div>
+    }
+
+    @if (errorMessage) {
+      <div class="alert-error">{{ errorMessage }}</div>
+    }
+
+    <form (ngSubmit)="onActivateSubmit()" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="activate-email">Email Address</label>
+        <input
+          class="form-input"
+          type="email"
+          id="activate-email"
+          name="email"
+          [(ngModel)]="email"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="activate-password">Create Portal Password *</label>
+        <input
+          class="form-input password-active"
+          type="password"
+          id="activate-password"
+          name="password"
+          [(ngModel)]="password"
+          autocomplete="new-password"
+          autofocus
+          required
+        />
+      </div>
+
+      <button type="submit" class="unlock-btn" [disabled]="submitting || !inviteToken">
+        @if (submitting) {
+          <span class="spinner"></span>
+          <span>Unlocking...</span>
+        } @else {
+          <span>Create Password &amp; Unlock</span>
+        }
+      </button>
+    </form>
+  }
+
+  <!-- After Activation (isActivated === true) -->
+  @if (viewState === 'signin') {
+    <h1 class="card-heading">Sign In to View Secure Message</h1>
+    <p class="card-subtitle">
+      You have been sent an encrypted message via Secure Communication.
+    </p>
+
+    <div class="status-banner">
+      <svg class="padlock-icon" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 13V9C8 5.68629 10.6863 3 14 3C17.3137 3 20 5.68629 20 9V13" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" />
+        <rect x="4" y="13" width="20" height="16" rx="3.5" fill="#4ADE80" />
+        <circle cx="14" cy="20" r="2" fill="#0B0C0B" />
+        <path d="M13 21.5L12.5 25H15.5L15 21.5H13Z" fill="#0B0C0B" />
+      </svg>
+      <div class="status-text">
+        <span>Secure Encrypted Message</span>
+        <span>Authentication Required</span>
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <div class="alert-error">{{ errorMessage }}</div>
+    }
+
+    <form (ngSubmit)="onUnlockSubmit()" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="signin-email">Email Address</label>
+        <input
+          class="form-input"
+          type="email"
+          id="signin-email"
+          name="email"
+          [(ngModel)]="email"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="signin-password">Password</label>
+        <input
+          class="form-input password-active"
+          type="password"
+          id="signin-password"
+          name="password"
+          [(ngModel)]="password"
+          autocomplete="current-password"
+          autofocus
+          required
+        />
+      </div>
+
+      <button type="submit" class="unlock-btn" [disabled]="submitting">
+        @if (submitting) {
+          <span class="spinner"></span>
+          <span>Signing In...</span>
+        } @else {
+          <span>Sign In &amp; Unlock</span>
+        }
+      </button>
+    </form>
+  }
+
+  <!-- Unlocked Decrypted Message View -->
+  @if (viewState === 'unlocked' && decryptedMessage) {
+    <h1 class="card-heading">Secure Message Unlocked</h1>
+    <p class="card-subtitle">
+      Decrypted in transit. Copy your credentials safely or burn this message immediately.
+    </p>
+
+    <div class="status-banner status-banner--success">
+      <svg class="padlock-icon" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 13V9C8 5.68629 10.6863 3 14 3C17.3137 3 20 5.68629 20 9V10.5" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" />
+        <rect x="4" y="13" width="20" height="16" rx="3.5" fill="#4ADE80" />
+        <circle cx="14" cy="20" r="2" fill="#0B0C0B" />
+        <path d="M13 21.5L12.5 25H15.5L15 21.5H13Z" fill="#0B0C0B" />
+      </svg>
+      <div class="status-text">
+        <span>{{ decryptedMessage.subject }}</span>
+        <span>Expires: {{ formatExpiry(decryptedMessage.expiresAt) }}</span>
+      </div>
+    </div>
+
+    @if (errorMessage) {
+      <div class="alert-error">{{ errorMessage }}</div>
+    }
+
+    <div class="secret-panel">
+      <div class="secret-panel-header">
+        <span class="secret-label">Decrypted API Key / Secret Payload</span>
+        <button
+          type="button"
+          class="reveal-toggle"
+          (click)="toggleSecretVisibility()"
+        >
+          {{ secretRevealed ? 'Hide Secret' : 'Reveal Secret' }}
+        </button>
+      </div>
+
+      <div
+        class="secret-box mono-text"
+        [class.secret-box--masked]="!secretRevealed"
+        aria-label="Decrypted secret payload"
+      >
+        {{ secretRevealed ? decryptedMessage.secretText : maskedSecret }}
+      </div>
+
+      <button type="button" class="unlock-btn" (click)="copySecret()">
+        {{ copied ? 'Copied API Key to Clipboard' : 'Copy API Key' }}
+      </button>
+    </div>
+
+    <div class="expiry-meta">
+      <span>Expiration Timestamp</span>
+      <span class="mono-text">{{ formatExpiry(decryptedMessage.expiresAt) }}</span>
+    </div>
+
+    <div class="burn-section">
+      @if (!confirmingBurn) {
+        <button
+          type="button"
+          class="btn-danger-burn"
+          (click)="requestBurnConfirmation()"
+        >
+          Burn / Delete Message Now
+        </button>
+      } @else {
+        <div class="burn-confirm-box">
+          <p>
+            This will permanently delete the encrypted message from the database and cannot be undone.
+          </p>
+          <div class="burn-confirm-actions">
+            <button
+              type="button"
+              class="btn-danger-burn"
+              [disabled]="burning"
+              (click)="confirmBurnMessage()"
+            >
+              {{ burning ? 'Deleting...' : 'Confirm Permanent Burn' }}
+            </button>
+            <button
+              type="button"
+              class="btn-outline-gold"
+              [disabled]="burning"
+              (click)="cancelBurn()"
+            >
+              Cancel
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <!-- Permanently Burned Confirmation -->
+  @if (viewState === 'burned') {
+    <h1 class="card-heading">Message Permanently Burned</h1>
+    <p class="card-subtitle">
+      The encrypted secret has been permanently purged from the server and can no longer be accessed.
+    </p>
+    <div class="status-banner status-banner--success">
+      <svg class="padlock-icon" viewBox="0 0 28 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M8 13V9C8 5.68629 10.6863 3 14 3C17.3137 3 20 5.68629 20 9V13" stroke="#4ADE80" stroke-width="2.8" stroke-linecap="round" />
+        <rect x="4" y="13" width="20" height="16" rx="3.5" fill="#4ADE80" />
+        <circle cx="14" cy="20" r="2" fill="#0B0C0B" />
+        <path d="M13 21.5L12.5 25H15.5L15 21.5H13Z" fill="#0B0C0B" />
+      </svg>
+      <div class="status-text">
+        <span>Data Destruction Complete</span>
+        <span>You may safely close this browser tab</span>
+      </div>
+    </div>
+  }
+</main>

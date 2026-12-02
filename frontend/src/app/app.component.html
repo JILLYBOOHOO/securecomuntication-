@@ -1,0 +1,39 @@
+<div class="portal-shell">
+  <!-- Top-Left Brand Identity -->
+  <header class="brand-header">
+    <a routerLink="/secure-portal" class="brand-link" aria-label="Secure Portal Home">
+      <svg
+        class="shield-logo"
+        viewBox="0 0 64 74"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <defs>
+          <linearGradient id="goldShield" x1="8" y1="4" x2="56" y2="70" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#F7DF94" />
+            <stop offset="50%" stop-color="#D4AF37" />
+            <stop offset="100%" stop-color="#967217" />
+          </linearGradient>
+        </defs>
+        <path
+          d="M32 3L6 14.5V35.5C6 52.8 17.1 66.9 32 71C46.9 66.9 58 52.8 58 35.5V14.5L32 3Z"
+          fill="url(#goldShield)"
+        />
+        <path
+          d="M32 7.5L10.5 17V35.5C10.5 50.2 19.8 62.3 32 66C44.2 62.3 53.5 50.2 53.5 35.5V17L32 7.5Z"
+          stroke="#111210"
+          stroke-width="2.2"
+        />
+        <circle cx="32" cy="30" r="5" fill="#0B0C0B" />
+        <path d="M29 33L27.5 46H36.5L35 33H29Z" fill="#0B0C0B" />
+      </svg>
+      <div class="brand-title">
+        <span class="gold">SECURE</span>
+        <span class="white">PORTAL</span>
+      </div>
+    </a>
+  </header>
+
+  <router-outlet />
+</div>
